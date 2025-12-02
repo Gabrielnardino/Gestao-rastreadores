@@ -63,27 +63,11 @@
             font-size: 1.2rem;
         }
         
-        .logo h1 {
-            font-size: 1.5rem;
-            font-weight: 600;
-        }
+        .logo h1 { font-size: 1.5rem; font-weight: 600; }
+        .logo span { display: block; font-size: 0.85rem; color: var(--text-muted); font-weight: 400; }
         
-        .logo span {
-            display: block;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-weight: 400;
-        }
-        
-        .header-info {
-            text-align: right;
-        }
-        
-        .timestamp {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
+        .header-info { text-align: right; }
+        .timestamp { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--text-muted); }
         
         .status {
             font-size: 0.75rem;
@@ -92,78 +76,25 @@
             margin-top: 0.25rem;
             display: inline-block;
         }
-        
         .status.online { background: #00d4aa33; color: var(--accent); }
         .status.offline { background: #ff475733; color: var(--danger); }
         .status.loading { background: #ffb02033; color: var(--warning); }
         
-        .loading-screen {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 400px;
-            gap: 1rem;
-        }
-        
-        .spinner {
-            width: 48px;
-            height: 48px;
-            border: 4px solid var(--border);
-            border-top-color: var(--accent);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-        
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-        
-        .config-panel {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin-bottom: 2rem;
-        }
-        
-        .config-panel h2 {
-            font-size: 1rem;
-            margin-bottom: 1rem;
-            color: var(--warning);
-        }
-        
-        .config-panel input {
-            width: 100%;
-            background: var(--bg-input);
-            border: 1px solid var(--border);
+        .debug-panel {
+            background: #1a1a2e;
+            border: 1px solid #333;
             border-radius: 8px;
-            padding: 0.75rem 1rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
-            color: var(--text);
-            margin-bottom: 1rem;
+            font-size: 0.75rem;
+            max-height: 200px;
+            overflow-y: auto;
         }
-        
-        .config-panel button {
-            background: var(--accent);
-            color: var(--bg-dark);
-            border: none;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            font-family: inherit;
-            font-weight: 600;
-            cursor: pointer;
-            transition: opacity 0.2s;
-        }
-        
-        .config-panel button:hover { opacity: 0.9; }
-        
-        .config-panel .help {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-top: 1rem;
-        }
+        .debug-panel .log { color: #888; margin: 2px 0; }
+        .debug-panel .success { color: #00d4aa; }
+        .debug-panel .error { color: #ff4757; }
+        .debug-panel .warn { color: #ffb020; }
         
         .summary-grid {
             display: grid;
@@ -180,34 +111,13 @@
             position: relative;
             overflow: hidden;
         }
-        
-        .summary-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 3px;
-        }
-        
+        .summary-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
         .summary-card.total::before { background: var(--info); }
         .summary-card.ok::before { background: var(--accent); }
         .summary-card.warning::before { background: var(--warning); }
         .summary-card.danger::before { background: var(--danger); }
-        
-        .summary-card h3 {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-weight: 500;
-            margin-bottom: 0.5rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        
-        .summary-card .value {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 2rem;
-            font-weight: 700;
-        }
-        
+        .summary-card h3 { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .summary-card .value { font-family: 'JetBrains Mono', monospace; font-size: 2rem; font-weight: 700; }
         .summary-card.total .value { color: var(--info); }
         .summary-card.ok .value { color: var(--accent); }
         .summary-card.warning .value { color: var(--warning); }
@@ -220,12 +130,7 @@
             padding: 1.5rem;
             margin-bottom: 2rem;
         }
-        
-        .search-section h2 {
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
-        }
-        
+        .search-section h2 { font-size: 1.1rem; margin-bottom: 1rem; }
         .search-box input {
             width: 100%;
             max-width: 400px;
@@ -238,17 +143,8 @@
             color: var(--text);
             text-transform: uppercase;
         }
-        
-        .search-box input:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.15);
-        }
-        
-        .search-box input::placeholder {
-            color: var(--text-muted);
-            text-transform: none;
-        }
+        .search-box input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.15); }
+        .search-box input::placeholder { color: var(--text-muted); text-transform: none; }
         
         .search-result {
             margin-top: 1.5rem;
@@ -257,56 +153,15 @@
             border-radius: 8px;
             display: none;
         }
-        
         .search-result.visible { display: block; }
-        
-        .search-result .placa {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--accent);
-            margin-bottom: 0.25rem;
-        }
-        
-        .search-result .modelo {
-            font-size: 1rem;
-            color: var(--text-muted);
-            margin-bottom: 1rem;
-        }
-        
-        .search-result .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 1rem;
-        }
-        
-        .search-result .info-item {
-            padding: 0.75rem;
-            background: var(--bg-card);
-            border-radius: 6px;
-        }
-        
-        .search-result .info-item label {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            display: block;
-            margin-bottom: 0.25rem;
-        }
-        
+        .search-result .placa { font-family: 'JetBrains Mono', monospace; font-size: 1.5rem; font-weight: 700; color: var(--accent); margin-bottom: 0.25rem; }
+        .search-result .modelo { font-size: 1rem; color: var(--text-muted); margin-bottom: 1rem; }
+        .search-result .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+        .search-result .info-item { padding: 0.75rem; background: var(--bg-card); border-radius: 6px; }
+        .search-result .info-item label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 0.25rem; }
         .search-result .info-item span { font-weight: 600; }
         
-        .tag {
-            display: inline-block;
-            padding: 0.25rem 0.5rem;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-right: 0.25rem;
-            margin-bottom: 0.25rem;
-        }
-        
+        .tag { display: inline-block; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.8rem; font-weight: 600; margin-right: 0.25rem; margin-bottom: 0.25rem; }
         .tag.positron { background: #3a9bff33; color: #3a9bff; }
         .tag.sascar { background: #ff475733; color: #ff4757; }
         .tag.suntech { background: #00d4aa33; color: #00d4aa; }
@@ -315,15 +170,8 @@
         
         .no-result { color: var(--danger); font-style: italic; }
         
-        .tabs {
-            display: flex;
-            gap: 0.5rem;
-            margin-bottom: 1.5rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.5rem;
-            flex-wrap: wrap;
-        }
-        
+        .tabs-container { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem; }
+        .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
         .tab-btn {
             background: transparent;
             border: none;
@@ -332,164 +180,14 @@
             font-size: 0.95rem;
             color: var(--text-muted);
             cursor: pointer;
-            border-radius: 8px 8px 0 0;
+            border-radius: 8px;
             transition: all 0.2s;
         }
-        
-        .tab-btn:hover { color: var(--text); }
-        
-        .tab-btn.active {
-            color: var(--accent);
-            background: var(--bg-card);
-        }
-        
-        .tab-btn .badge {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            padding: 0.125rem 0.5rem;
-            border-radius: 10px;
-            margin-left: 0.5rem;
-        }
-        
+        .tab-btn:hover { color: var(--text); background: var(--bg-card); }
+        .tab-btn.active { color: var(--accent); background: var(--bg-card); }
+        .tab-btn .badge { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; padding: 0.125rem 0.5rem; border-radius: 10px; margin-left: 0.5rem; }
         .tab-btn.active .badge { background: var(--accent); color: var(--bg-dark); }
         .tab-btn:not(.active) .badge { background: var(--border); }
-        
-        .table-container {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            overflow: hidden;
-        }
-        
-        .table-header {
-            padding: 1rem 1.25rem;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-        
-        .table-header h3 { font-size: 1rem; font-weight: 600; }
-        
-        .table-filter select {
-            background: var(--bg-input);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 0.5rem 0.75rem;
-            color: var(--text);
-            font-family: inherit;
-            font-size: 0.85rem;
-        }
-        
-        .table-wrapper {
-            max-height: 500px;
-            overflow-y: auto;
-        }
-        
-        table { width: 100%; border-collapse: collapse; }
-        
-        th, td {
-            padding: 0.75rem 1rem;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-        }
-        
-        th {
-            background: var(--bg-input);
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--text-muted);
-            position: sticky;
-            top: 0;
-        }
-        
-        td { font-size: 0.85rem; }
-        
-        .placa-cell {
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-        
-        .modelo-cell {
-            max-width: 250px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            color: var(--text-muted);
-            font-size: 0.8rem;
-        }
-        
-        tr:hover { background: rgba(255,255,255,0.02); }
-        
-        .tab-content { display: none; }
-        .tab-content.active { display: block; }
-        
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 1.5rem;
-        }
-        
-        .chart-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.25rem;
-        }
-        
-        .chart-card h3 { font-size: 1rem; margin-bottom: 1rem; }
-        
-        .bar-chart .bar-item {
-            display: flex;
-            align-items: center;
-            margin-bottom: 0.75rem;
-        }
-        
-        .bar-chart .bar-label {
-            width: 100px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            flex-shrink: 0;
-        }
-        
-        .bar-chart .bar-track {
-            flex: 1;
-            height: 28px;
-            background: var(--bg-input);
-            border-radius: 4px;
-            overflow: hidden;
-        }
-        
-        .bar-chart .bar-fill {
-            height: 100%;
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            padding-left: 0.75rem;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
-        
-        .bar-chart .bar-fill.positron { background: linear-gradient(90deg, #3a9bff, #2a7bd8); }
-        .bar-chart .bar-fill.sascar { background: linear-gradient(90deg, #ff4757, #d63447); }
-        .bar-chart .bar-fill.suntech { background: linear-gradient(90deg, #00d4aa, #00a080); }
-        .bar-chart .bar-fill.omnilink { background: linear-gradient(90deg, #ffb020, #e09010); }
-        .bar-chart .bar-fill.stec { background: linear-gradient(90deg, #a855f7, #8835d7); }
-        
-        .error-msg {
-            background: #ff475722;
-            border: 1px solid var(--danger);
-            border-radius: 8px;
-            padding: 1rem;
-            color: var(--danger);
-            margin: 1rem 0;
-        }
         
         .btn-refresh {
             background: var(--bg-input);
@@ -502,11 +200,36 @@
             font-size: 0.85rem;
             transition: all 0.2s;
         }
+        .btn-refresh:hover { border-color: var(--accent); color: var(--accent); }
         
-        .btn-refresh:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
+        .table-container { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+        .table-header { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .table-header h3 { font-size: 1rem; font-weight: 600; }
+        .table-filter select { background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem 0.75rem; color: var(--text); font-family: inherit; font-size: 0.85rem; }
+        .table-wrapper { max-height: 500px; overflow-y: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: var(--bg-input); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); position: sticky; top: 0; }
+        td { font-size: 0.85rem; }
+        .placa-cell { font-family: 'JetBrains Mono', monospace; font-weight: 600; white-space: nowrap; }
+        .modelo-cell { max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font-size: 0.8rem; }
+        tr:hover { background: rgba(255,255,255,0.02); }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem; }
+        .chart-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+        .chart-card h3 { font-size: 1rem; margin-bottom: 1rem; }
+        .bar-chart .bar-item { display: flex; align-items: center; margin-bottom: 0.75rem; }
+        .bar-chart .bar-label { width: 100px; font-size: 0.85rem; color: var(--text-muted); flex-shrink: 0; }
+        .bar-chart .bar-track { flex: 1; height: 28px; background: var(--bg-input); border-radius: 4px; overflow: hidden; }
+        .bar-chart .bar-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 0.75rem; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; font-weight: 600; }
+        .bar-chart .bar-fill.positron { background: linear-gradient(90deg, #3a9bff, #2a7bd8); }
+        .bar-chart .bar-fill.sascar { background: linear-gradient(90deg, #ff4757, #d63447); }
+        .bar-chart .bar-fill.suntech { background: linear-gradient(90deg, #00d4aa, #00a080); }
+        .bar-chart .bar-fill.omnilink { background: linear-gradient(90deg, #ffb020, #e09010); }
+        .bar-chart .bar-fill.stec { background: linear-gradient(90deg, #a855f7, #8835d7); }
         
         @media (max-width: 768px) {
             .container { padding: 1rem; }
@@ -523,10 +246,7 @@
         <header>
             <div class="logo">
                 <div class="logo-icon">TG</div>
-                <h1>
-                    Controle de Frota
-                    <span>Rastreadores | Transportes Gritsch</span>
-                </h1>
+                <h1>Controle de Frota<span>Rastreadores | Transportes Gritsch</span></h1>
             </div>
             <div class="header-info">
                 <div class="timestamp" id="timestamp">-</div>
@@ -534,170 +254,183 @@
             </div>
         </header>
         
-        <div id="config-panel" class="config-panel" style="display: none;">
-            <h2>⚙️ Configuração Inicial</h2>
-            <p style="margin-bottom: 1rem; color: var(--text-muted);">Cole o ID da sua Google Sheets:</p>
-            <input type="text" id="sheet-id-input" placeholder="Ex: 1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms">
-            <button onclick="saveSheetId()">Salvar e Carregar</button>
-            <p class="help">
-                O ID está na URL da planilha: docs.google.com/spreadsheets/d/<strong>[ID_AQUI]</strong>/edit
-            </p>
+        <div class="debug-panel" id="debug"></div>
+        
+        <div class="summary-grid">
+            <div class="summary-card total">
+                <h3>Total de Veículos</h3>
+                <div class="value" id="total-veiculos">-</div>
+            </div>
+            <div class="summary-card ok">
+                <h3>Com Rastreador</h3>
+                <div class="value" id="com-rastreador">-</div>
+            </div>
+            <div class="summary-card warning">
+                <h3>Sem Rastreador</h3>
+                <div class="value" id="sem-rastreador">-</div>
+            </div>
+            <div class="summary-card danger">
+                <h3>Múltiplos Rast.</h3>
+                <div class="value" id="multiplos">-</div>
+            </div>
         </div>
         
-        <div id="loading" class="loading-screen">
-            <div class="spinner"></div>
-            <p>Carregando dados da planilha...</p>
+        <div class="search-section">
+            <h2>🔍 Pesquisar Veículo</h2>
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Digite a placa (ex: ABC1234 ou ABC-1234)">
+            </div>
+            <div class="search-result" id="search-result"></div>
         </div>
         
-        <div id="main-content" style="display: none;">
-            <div class="summary-grid">
-                <div class="summary-card total">
-                    <h3>Total de Veículos</h3>
-                    <div class="value" id="total-veiculos">-</div>
+        <div class="tabs-container">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="sem-rast">Sem Rastreador <span class="badge" id="badge-sem">-</span></button>
+                <button class="tab-btn" data-tab="multiplos-rast">Múltiplos <span class="badge" id="badge-mult">-</span></button>
+                <button class="tab-btn" data-tab="orfaos">Órfãs <span class="badge" id="badge-orfaos">-</span></button>
+                <button class="tab-btn" data-tab="stats">Estatísticas</button>
+            </div>
+            <button class="btn-refresh" onclick="loadData()">🔄 Atualizar</button>
+        </div>
+        
+        <div class="tab-content active" id="tab-sem-rast">
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Veículos sem rastreador cadastrado</h3>
+                    <div class="table-filter">
+                        <select id="filter-filial-sem"><option value="">Todas as filiais</option></select>
+                    </div>
                 </div>
-                <div class="summary-card ok">
-                    <h3>Com Rastreador</h3>
-                    <div class="value" id="com-rastreador">-</div>
-                </div>
-                <div class="summary-card warning">
-                    <h3>Sem Rastreador</h3>
-                    <div class="value" id="sem-rastreador">-</div>
-                </div>
-                <div class="summary-card danger">
-                    <h3>Múltiplos Rast.</h3>
-                    <div class="value" id="multiplos">-</div>
+                <div class="table-wrapper">
+                    <table><thead><tr><th>Placa</th><th>Modelo</th><th>Filial</th><th>Situação</th></tr></thead><tbody id="table-sem-rast"></tbody></table>
                 </div>
             </div>
-            
-            <div class="search-section">
-                <h2>🔍 Pesquisar Veículo</h2>
-                <div class="search-box">
-                    <input type="text" id="search-input" placeholder="Digite a placa (ex: ABC1234 ou ABC-1234)">
-                </div>
-                <div class="search-result" id="search-result"></div>
-            </div>
-            
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
-                <div class="tabs" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
-                    <button class="tab-btn active" data-tab="sem-rast">
-                        Sem Rastreador <span class="badge" id="badge-sem">-</span>
-                    </button>
-                    <button class="tab-btn" data-tab="multiplos-rast">
-                        Múltiplos <span class="badge" id="badge-mult">-</span>
-                    </button>
-                    <button class="tab-btn" data-tab="orfaos">
-                        Órfãs <span class="badge" id="badge-orfaos">-</span>
-                    </button>
-                    <button class="tab-btn" data-tab="stats">
-                        Estatísticas
-                    </button>
-                </div>
-                <button class="btn-refresh" onclick="loadData()">🔄 Atualizar</button>
-            </div>
-            
-            <div class="tab-content active" id="tab-sem-rast">
-                <div class="table-container">
-                    <div class="table-header">
-                        <h3>Veículos sem rastreador cadastrado</h3>
-                        <div class="table-filter">
-                            <select id="filter-filial-sem">
-                                <option value="">Todas as filiais</option>
-                            </select>
-                        </div>
+        </div>
+        
+        <div class="tab-content" id="tab-multiplos-rast">
+            <div class="table-container">
+                <div class="table-header">
+                    <h3>Veículos com múltiplos rastreadores</h3>
+                    <div class="table-filter">
+                        <select id="filter-filial-mult"><option value="">Todas as filiais</option></select>
                     </div>
-                    <div class="table-wrapper">
-                        <table>
-                            <thead>
-                                <tr><th>Placa</th><th>Modelo</th><th>Filial</th><th>Situação</th></tr>
-                            </thead>
-                            <tbody id="table-sem-rast"></tbody>
-                        </table>
-                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table><thead><tr><th>Placa</th><th>Modelo</th><th>Filial</th><th>Rastreadores</th></tr></thead><tbody id="table-multiplos"></tbody></table>
                 </div>
             </div>
-            
-            <div class="tab-content" id="tab-multiplos-rast">
-                <div class="table-container">
-                    <div class="table-header">
-                        <h3>Veículos com múltiplos rastreadores</h3>
-                        <div class="table-filter">
-                            <select id="filter-filial-mult">
-                                <option value="">Todas as filiais</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="table-wrapper">
-                        <table>
-                            <thead>
-                                <tr><th>Placa</th><th>Modelo</th><th>Filial</th><th>Rastreadores</th></tr>
-                            </thead>
-                            <tbody id="table-multiplos"></tbody>
-                        </table>
-                    </div>
+        </div>
+        
+        <div class="tab-content" id="tab-orfaos">
+            <div class="table-container">
+                <div class="table-header"><h3>Placas com rastreador mas sem registro na frota</h3></div>
+                <div class="table-wrapper">
+                    <table><thead><tr><th>Placa</th><th>Rastreadores</th></tr></thead><tbody id="table-orfaos"></tbody></table>
                 </div>
             </div>
-            
-            <div class="tab-content" id="tab-orfaos">
-                <div class="table-container">
-                    <div class="table-header">
-                        <h3>Placas com rastreador mas sem registro na frota</h3>
-                    </div>
-                    <div class="table-wrapper">
-                        <table>
-                            <thead>
-                                <tr><th>Placa</th><th>Rastreadores</th></tr>
-                            </thead>
-                            <tbody id="table-orfaos"></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="tab-content" id="tab-stats">
-                <div class="stats-grid">
-                    <div class="chart-card">
-                        <h3>📊 Distribuição por Marca de Rastreador</h3>
-                        <div class="bar-chart" id="chart-marcas"></div>
-                    </div>
-                    <div class="chart-card">
-                        <h3>🏢 Top 10 Filiais - Veículos sem Rastreador</h3>
-                        <div class="bar-chart" id="chart-filiais"></div>
-                    </div>
-                </div>
+        </div>
+        
+        <div class="tab-content" id="tab-stats">
+            <div class="stats-grid">
+                <div class="chart-card"><h3>📊 Distribuição por Marca de Rastreador</h3><div class="bar-chart" id="chart-marcas"></div></div>
+                <div class="chart-card"><h3>🏢 Top 10 Filiais - Veículos sem Rastreador</h3><div class="bar-chart" id="chart-filiais"></div></div>
             </div>
         </div>
     </div>
     
     <script>
-        // ID fixo da planilha Gritsch
         const SHEET_ID = '1sQ98fb78f5sn9m0NYxDSkfI6c5EZX5g9vboQMvXOQSY';
-        
         let DATA = { v: [], orfaos: [], stats: {}, marcas: {}, resumo: {} };
+        
+        function log(msg, type = 'log') {
+            const debug = document.getElementById('debug');
+            const line = document.createElement('div');
+            line.className = type;
+            line.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+            debug.appendChild(line);
+            debug.scrollTop = debug.scrollHeight;
+            console.log(msg);
+        }
         
         function getSheetUrl(sheetName) {
             return `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}`;
         }
         
-        function parseCSV(csv) {
-            const lines = csv.split('\n');
-            if (lines.length === 0) return [];
+        async function loadData() {
+            log('Iniciando carregamento...', 'warn');
+            document.getElementById('status').className = 'status loading';
+            document.getElementById('status').textContent = 'Carregando...';
+            
+            try {
+                const frotaUrl = getSheetUrl('Frota');
+                const rastUrl = getSheetUrl('Rastreadores');
+                
+                log('URL Frota: ' + frotaUrl);
+                log('URL Rastreadores: ' + rastUrl);
+                
+                log('Buscando aba Frota...');
+                const frotaRes = await fetch(frotaUrl);
+                log('Status Frota: ' + frotaRes.status, frotaRes.ok ? 'success' : 'error');
+                
+                log('Buscando aba Rastreadores...');
+                const rastRes = await fetch(rastUrl);
+                log('Status Rastreadores: ' + rastRes.status, rastRes.ok ? 'success' : 'error');
+                
+                if (!frotaRes.ok || !rastRes.ok) {
+                    throw new Error('Erro ao acessar planilha');
+                }
+                
+                const frotaCSV = await frotaRes.text();
+                const rastCSV = await rastRes.text();
+                
+                log('Tamanho CSV Frota: ' + frotaCSV.length + ' caracteres');
+                log('Tamanho CSV Rastreadores: ' + rastCSV.length + ' caracteres');
+                log('Primeiros 100 chars Frota: ' + frotaCSV.substring(0, 100));
+                
+                const frota = parseCSV(frotaCSV);
+                const rastreadores = parseCSV(rastCSV);
+                
+                log('Linhas Frota: ' + frota.length, frota.length > 0 ? 'success' : 'error');
+                log('Linhas Rastreadores: ' + rastreadores.length, rastreadores.length > 0 ? 'success' : 'error');
+                
+                if (frota.length > 0) {
+                    log('Primeira linha Frota: ' + JSON.stringify(frota[0]));
+                }
+                
+                processData(frota, rastreadores);
+                
+                log('Processamento concluído!', 'success');
+                log('Total veículos: ' + DATA.resumo.total, 'success');
+                
+                document.getElementById('status').className = 'status online';
+                document.getElementById('status').textContent = 'Online';
+                document.getElementById('timestamp').textContent = 'Atualizado: ' + new Date().toLocaleString('pt-BR');
+                
+                renderAll();
+                
+            } catch (error) {
+                log('ERRO: ' + error.message, 'error');
+                document.getElementById('status').className = 'status offline';
+                document.getElementById('status').textContent = 'Erro';
+            }
+        }
+        
+        function parseCSV(csvText) {
+            const lines = csvText.trim().split('\n');
+            if (lines.length < 2) return [];
             
             const headers = parseCSVLine(lines[0]);
-            console.log('Headers encontrados:', headers);
+            log('Headers: ' + headers.join(', '));
             
             const data = [];
             for (let i = 1; i < lines.length; i++) {
-                if (lines[i].trim()) {
-                    const values = parseCSVLine(lines[i]);
-                    const row = {};
-                    headers.forEach((h, idx) => {
-                        const key = h.trim().replace(/^"|"$/g, '');
-                        row[key] = values[idx] ? values[idx].trim().replace(/^"|"$/g, '') : '';
-                    });
-                    data.push(row);
+                const values = parseCSVLine(lines[i]);
+                const row = {};
+                for (let j = 0; j < headers.length; j++) {
+                    row[headers[j]] = values[j] || '';
                 }
+                data.push(row);
             }
-            console.log('Primeiras 3 linhas:', data.slice(0, 3));
             return data;
         }
         
@@ -709,21 +442,16 @@
             for (let i = 0; i < line.length; i++) {
                 const char = line[i];
                 if (char === '"') {
-                    if (inQuotes && line[i + 1] === '"') {
-                        current += '"';
-                        i++;
-                    } else {
-                        inQuotes = !inQuotes;
-                    }
+                    inQuotes = !inQuotes;
                 } else if (char === ',' && !inQuotes) {
-                    result.push(current);
+                    result.push(current.trim());
                     current = '';
                 } else {
                     current += char;
                 }
             }
-            result.push(current);
-            return result.map(s => s.replace(/^"|"$/g, '').trim());
+            result.push(current.trim());
+            return result;
         }
         
         function normalizePlaca(placa) {
@@ -731,89 +459,8 @@
         }
         
         function formatPlaca(placa) {
-            if (!placa) return '-';
             const clean = normalizePlaca(placa);
-            if (clean.length === 7) {
-                return clean.slice(0, 3) + '-' + clean.slice(3);
-            }
-            return placa;
-        }
-        
-        async function loadData() {
-            document.getElementById('loading').style.display = 'flex';
-            document.getElementById('main-content').style.display = 'none';
-            document.getElementById('config-panel').style.display = 'none';
-            document.getElementById('status').className = 'status loading';
-            document.getElementById('status').textContent = 'Carregando...';
-            
-            try {
-                console.log('Buscando dados...');
-                
-                const frotaUrl = getSheetUrl('Frota');
-                const rastUrl = getSheetUrl('Rastreadores');
-                
-                console.log('URL Frota:', frotaUrl);
-                console.log('URL Rastreadores:', rastUrl);
-                
-                const [frotaRes, rastRes] = await Promise.all([
-                    fetch(frotaUrl),
-                    fetch(rastUrl)
-                ]);
-                
-                console.log('Status Frota:', frotaRes.status);
-                console.log('Status Rastreadores:', rastRes.status);
-                
-                if (!frotaRes.ok) {
-                    throw new Error(`Erro ao acessar aba Frota: ${frotaRes.status}`);
-                }
-                if (!rastRes.ok) {
-                    throw new Error(`Erro ao acessar aba Rastreadores: ${rastRes.status}`);
-                }
-                
-                const frotaCSV = await frotaRes.text();
-                const rastCSV = await rastRes.text();
-                
-                console.log('Frota CSV (100 chars):', frotaCSV.substring(0, 100));
-                console.log('Rastreadores CSV (100 chars):', rastCSV.substring(0, 100));
-                
-                const frota = parseCSV(frotaCSV);
-                const rastreadores = parseCSV(rastCSV);
-                
-                console.log('Total Frota:', frota.length);
-                console.log('Total Rastreadores:', rastreadores.length);
-                
-                if (frota.length === 0) {
-                    throw new Error('Nenhum dado encontrado na aba Frota');
-                }
-                
-                processData(frota, rastreadores);
-                
-                document.getElementById('loading').style.display = 'none';
-                document.getElementById('main-content').style.display = 'block';
-                document.getElementById('status').className = 'status online';
-                document.getElementById('status').textContent = 'Online';
-                document.getElementById('timestamp').textContent = 'Atualizado: ' + new Date().toLocaleString('pt-BR');
-                
-                renderAll();
-                
-            } catch (error) {
-                console.error('Erro:', error);
-                document.getElementById('loading').innerHTML = `
-                    <div class="error-msg">
-                        <strong>Erro ao carregar dados:</strong><br>
-                        ${error.message}<br><br>
-                        <button onclick="loadData()">Tentar novamente</button>
-                        <button onclick="showConfig()">Configurar ID</button>
-                    </div>
-                `;
-                document.getElementById('status').className = 'status offline';
-                document.getElementById('status').textContent = 'Erro';
-            }
-        }
-        
-        function showConfig() {
-            document.getElementById('config-panel').style.display = 'block';
-            document.getElementById('loading').style.display = 'none';
+            return clean.length === 7 ? clean.slice(0,3) + '-' + clean.slice(3) : placa || '-';
         }
         
         function processData(frota, rastreadores) {
@@ -826,6 +473,8 @@
                 if (rast) rastPorPlaca[placa].push(rast);
             });
             
+            log('Rastreadores agrupados: ' + Object.keys(rastPorPlaca).length + ' placas');
+            
             const veiculos = [];
             const placasFrota = new Set();
             const stats = {};
@@ -833,7 +482,7 @@
             
             frota.forEach(f => {
                 const placaNorm = normalizePlaca(f.Placa);
-                if (!placaNorm || placaNorm === 'NULL') return;
+                if (!placaNorm) return;
                 
                 placasFrota.add(placaNorm);
                 const rasts = rastPorPlaca[placaNorm] || [];
@@ -854,9 +503,7 @@
                 if (rasts.length === 0) stats[filial].sem++;
                 if (rasts.length > 1) stats[filial].mult++;
                 
-                rasts.forEach(r => {
-                    marcas[r] = (marcas[r] || 0) + 1;
-                });
+                rasts.forEach(r => { marcas[r] = (marcas[r] || 0) + 1; });
             });
             
             const orfaosMap = {};
@@ -865,29 +512,22 @@
                 if (placa && !placasFrota.has(placa)) {
                     if (!orfaosMap[placa]) orfaosMap[placa] = [];
                     const rast = (r.Rastreador || '').toLowerCase().trim();
-                    if (rast && !orfaosMap[placa].includes(rast)) {
-                        orfaosMap[placa].push(rast);
-                    }
+                    if (rast && !orfaosMap[placa].includes(rast)) orfaosMap[placa].push(rast);
                 }
             });
             
-            const orfaos = Object.entries(orfaosMap).map(([p, r]) => ({ p, r }));
-            
             DATA = {
                 v: veiculos,
-                orfaos: orfaos,
-                stats: stats,
-                marcas: marcas,
+                orfaos: Object.entries(orfaosMap).map(([p, r]) => ({ p, r })),
+                stats, marcas,
                 resumo: {
                     total: veiculos.length,
                     com: veiculos.filter(v => v.q > 0).length,
                     sem: veiculos.filter(v => v.q === 0).length,
                     mult: veiculos.filter(v => v.q > 1).length,
-                    orfaos: orfaos.length
+                    orfaos: Object.keys(orfaosMap).length
                 }
             };
-            
-            console.log('Resumo:', DATA.resumo);
         }
         
         function renderAll() {
@@ -902,10 +542,7 @@
             const filiais = [...new Set(DATA.v.map(v => v.f))].sort();
             ['filter-filial-sem', 'filter-filial-mult'].forEach(id => {
                 const select = document.getElementById(id);
-                select.innerHTML = '<option value="">Todas as filiais</option>';
-                filiais.forEach(f => {
-                    select.innerHTML += `<option value="${f}">${f}</option>`;
-                });
+                select.innerHTML = '<option value="">Todas as filiais</option>' + filiais.map(f => `<option value="${f}">${f}</option>`).join('');
             });
             
             renderTables();
@@ -918,129 +555,52 @@
             const filialMult = document.getElementById('filter-filial-mult').value;
             
             const semRast = DATA.v.filter(v => v.q === 0 && (!filialSem || v.f === filialSem));
-            document.getElementById('table-sem-rast').innerHTML = semRast.map(v => `
-                <tr>
-                    <td class="placa-cell">${formatPlaca(v.o)}</td>
-                    <td class="modelo-cell" title="${v.m}">${v.m || '-'}</td>
-                    <td>${v.f}</td>
-                    <td>${v.s}</td>
-                </tr>
-            `).join('');
+            document.getElementById('table-sem-rast').innerHTML = semRast.map(v => `<tr><td class="placa-cell">${formatPlaca(v.o)}</td><td class="modelo-cell" title="${v.m}">${v.m || '-'}</td><td>${v.f}</td><td>${v.s}</td></tr>`).join('');
             
             const mult = DATA.v.filter(v => v.q > 1 && (!filialMult || v.f === filialMult));
-            document.getElementById('table-multiplos').innerHTML = mult.map(v => `
-                <tr>
-                    <td class="placa-cell">${formatPlaca(v.o)}</td>
-                    <td class="modelo-cell" title="${v.m}">${v.m || '-'}</td>
-                    <td>${v.f}</td>
-                    <td>${v.r.map(r => `<span class="tag ${r.replace('3stec', 'stec')}">${r}</span>`).join('')}</td>
-                </tr>
-            `).join('');
+            document.getElementById('table-multiplos').innerHTML = mult.map(v => `<tr><td class="placa-cell">${formatPlaca(v.o)}</td><td class="modelo-cell" title="${v.m}">${v.m || '-'}</td><td>${v.f}</td><td>${v.r.map(r => `<span class="tag ${r.replace('3stec','stec')}">${r}</span>`).join('')}</td></tr>`).join('');
             
-            document.getElementById('table-orfaos').innerHTML = DATA.orfaos.map(o => `
-                <tr>
-                    <td class="placa-cell">${formatPlaca(o.p)}</td>
-                    <td>${o.r.map(r => `<span class="tag ${r.replace('3stec', 'stec')}">${r}</span>`).join('')}</td>
-                </tr>
-            `).join('');
+            document.getElementById('table-orfaos').innerHTML = DATA.orfaos.map(o => `<tr><td class="placa-cell">${formatPlaca(o.p)}</td><td>${o.r.map(r => `<span class="tag ${r.replace('3stec','stec')}">${r}</span>`).join('')}</td></tr>`).join('');
         }
         
         function renderCharts() {
             const maxMarca = Math.max(...Object.values(DATA.marcas), 1);
-            document.getElementById('chart-marcas').innerHTML = Object.entries(DATA.marcas)
-                .sort((a, b) => b[1] - a[1])
-                .map(([marca, count]) => `
-                    <div class="bar-item">
-                        <div class="bar-label">${marca}</div>
-                        <div class="bar-track">
-                            <div class="bar-fill ${marca.replace('3stec', 'stec')}" style="width: ${(count / maxMarca) * 100}%">${count.toLocaleString('pt-BR')}</div>
-                        </div>
-                    </div>
-                `).join('');
+            document.getElementById('chart-marcas').innerHTML = Object.entries(DATA.marcas).sort((a,b) => b[1]-a[1]).map(([m,c]) => `<div class="bar-item"><div class="bar-label">${m}</div><div class="bar-track"><div class="bar-fill ${m.replace('3stec','stec')}" style="width:${(c/maxMarca)*100}%">${c.toLocaleString('pt-BR')}</div></div></div>`).join('');
             
-            const filiaisSem = Object.entries(DATA.stats)
-                .filter(([_, s]) => s.sem > 0)
-                .sort((a, b) => b[1].sem - a[1].sem)
-                .slice(0, 10);
-            
-            const maxFilial = filiaisSem.length > 0 ? filiaisSem[0][1].sem : 1;
-            document.getElementById('chart-filiais').innerHTML = filiaisSem.map(([filial, stats]) => {
-                const label = filial.replace('REFERÊNCIA ', 'REF ').replace('GRITSCH - ', 'G-');
-                return `
-                    <div class="bar-item">
-                        <div class="bar-label" title="${filial}">${label.substring(0, 12)}</div>
-                        <div class="bar-track">
-                            <div class="bar-fill sascar" style="width: ${(stats.sem / maxFilial) * 100}%">${stats.sem}</div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+            const filiaisSem = Object.entries(DATA.stats).filter(([_,s]) => s.sem > 0).sort((a,b) => b[1].sem - a[1].sem).slice(0,10);
+            const maxFilial = filiaisSem[0]?.[1].sem || 1;
+            document.getElementById('chart-filiais').innerHTML = filiaisSem.map(([f,s]) => `<div class="bar-item"><div class="bar-label" title="${f}">${f.replace('REFERÊNCIA ','REF ').replace('GRITSCH - ','G-').substring(0,12)}</div><div class="bar-track"><div class="bar-fill sascar" style="width:${(s.sem/maxFilial)*100}%">${s.sem}</div></div></div>`).join('');
         }
         
         function initSearch() {
-            const input = document.getElementById('search-input');
-            const result = document.getElementById('search-result');
-            
-            input.oninput = () => {
-                const query = normalizePlaca(input.value);
-                if (query.length < 3) {
-                    result.classList.remove('visible');
-                    return;
-                }
+            document.getElementById('search-input').oninput = function() {
+                const query = normalizePlaca(this.value);
+                const result = document.getElementById('search-result');
+                if (query.length < 3) { result.classList.remove('visible'); return; }
                 
-                const veiculo = DATA.v.find(v => v.p === query || v.p.includes(query));
-                
-                if (veiculo) {
-                    const rastreadores = veiculo.r.length > 0 
-                        ? veiculo.r.map(r => `<span class="tag ${r.replace('3stec', 'stec')}">${r}</span>`).join('')
-                        : '<span style="color: var(--warning)">Nenhum</span>';
-                    
-                    result.innerHTML = `
-                        <div class="placa">${formatPlaca(veiculo.o)}</div>
-                        <div class="modelo">${veiculo.m || '-'}</div>
-                        <div class="info-grid">
-                            <div class="info-item">
-                                <label>Filial</label>
-                                <span>${veiculo.f}</span>
-                            </div>
-                            <div class="info-item">
-                                <label>Situação</label>
-                                <span>${veiculo.s}</span>
-                            </div>
-                            <div class="info-item">
-                                <label>Rastreador(es)</label>
-                                <span>${rastreadores}</span>
-                            </div>
-                            <div class="info-item">
-                                <label>Qtd. Rastreadores</label>
-                                <span style="color: ${veiculo.q === 0 ? 'var(--warning)' : veiculo.q > 1 ? 'var(--danger)' : 'var(--accent)'}">${veiculo.q}</span>
-                            </div>
-                        </div>
-                    `;
+                const v = DATA.v.find(x => x.p === query || x.p.includes(query));
+                if (v) {
+                    const rasts = v.r.length > 0 ? v.r.map(r => `<span class="tag ${r.replace('3stec','stec')}">${r}</span>`).join('') : '<span style="color:var(--warning)">Nenhum</span>';
+                    result.innerHTML = `<div class="placa">${formatPlaca(v.o)}</div><div class="modelo">${v.m || '-'}</div><div class="info-grid"><div class="info-item"><label>Filial</label><span>${v.f}</span></div><div class="info-item"><label>Situação</label><span>${v.s}</span></div><div class="info-item"><label>Rastreador(es)</label><span>${rasts}</span></div><div class="info-item"><label>Qtd</label><span style="color:${v.q===0?'var(--warning)':v.q>1?'var(--danger)':'var(--accent)'}">${v.q}</span></div></div>`;
                 } else {
-                    result.innerHTML = '<p class="no-result">Nenhum veículo encontrado com essa placa.</p>';
+                    result.innerHTML = '<p class="no-result">Nenhum veículo encontrado.</p>';
                 }
                 result.classList.add('visible');
             };
         }
         
         document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
+            btn.onclick = () => {
                 document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
                 document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
                 btn.classList.add('active');
                 document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-            });
+            };
         });
         
-        document.getElementById('filter-filial-sem').addEventListener('change', renderTables);
-        document.getElementById('filter-filial-mult').addEventListener('change', renderTables);
+        document.getElementById('filter-filial-sem').onchange = renderTables;
+        document.getElementById('filter-filial-mult').onchange = renderTables;
         
-        function saveSheetId() {
-            loadData();
-        }
-        
-        // Carregar ao iniciar
         loadData();
     </script>
 </body>
