@@ -577,7 +577,7 @@
                 <div class="search-result" id="search-result"></div>
             </div>
             
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem;">
                 <div class="tabs" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
                     <button class="tab-btn active" data-tab="sem-rast">
                         Sem Rastreador <span class="badge" id="badge-sem">-</span>
@@ -669,35 +669,35 @@
     </div>
     
     <script>
-        // ============================================
-        // CONFIGURAÇÃO - ALTERE O ID DA SUA PLANILHA
-        // ============================================
-        const DEFAULT_SHEET_ID = ''; // Deixe vazio para pedir na primeira vez
+        // ID fixo da planilha Gritsch
+        const SHEET_ID = '1sQ98fb78f5sn9m0NYxDSkfI6c5EZX5g9vboQMvXOQSY';
         
-        let SHEET_ID = localStorage.getItem('gritsch_sheet_id') || DEFAULT_SHEET_ID;
         let DATA = { v: [], orfaos: [], stats: {}, marcas: {}, resumo: {} };
         
-        // URLs das abas do Google Sheets
         function getSheetUrl(sheetName) {
             return `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}`;
         }
         
-        // Parser de CSV
         function parseCSV(csv) {
             const lines = csv.split('\n');
-            const headers = parseCSVLine(lines[0]);
-            const data = [];
+            if (lines.length === 0) return [];
             
+            const headers = parseCSVLine(lines[0]);
+            console.log('Headers encontrados:', headers);
+            
+            const data = [];
             for (let i = 1; i < lines.length; i++) {
                 if (lines[i].trim()) {
                     const values = parseCSVLine(lines[i]);
                     const row = {};
                     headers.forEach((h, idx) => {
-                        row[h.trim()] = values[idx] ? values[idx].trim() : '';
+                        const key = h.trim().replace(/^"|"$/g, '');
+                        row[key] = values[idx] ? values[idx].trim().replace(/^"|"$/g, '') : '';
                     });
                     data.push(row);
                 }
             }
+            console.log('Primeiras 3 linhas:', data.slice(0, 3));
             return data;
         }
         
@@ -709,7 +709,12 @@
             for (let i = 0; i < line.length; i++) {
                 const char = line[i];
                 if (char === '"') {
-                    inQuotes = !inQuotes;
+                    if (inQuotes && line[i + 1] === '"') {
+                        current += '"';
+                        i++;
+                    } else {
+                        inQuotes = !inQuotes;
+                    }
                 } else if (char === ',' && !inQuotes) {
                     result.push(current);
                     current = '';
@@ -718,10 +723,9 @@
                 }
             }
             result.push(current);
-            return result.map(s => s.replace(/^"|"$/g, ''));
+            return result.map(s => s.replace(/^"|"$/g, '').trim());
         }
         
-        // Normalizar placa
         function normalizePlaca(placa) {
             return (placa || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
         }
@@ -735,14 +739,7 @@
             return placa;
         }
         
-        // Carregar dados
         async function loadData() {
-            if (!SHEET_ID) {
-                document.getElementById('config-panel').style.display = 'block';
-                document.getElementById('loading').style.display = 'none';
-                return;
-            }
-            
             document.getElementById('loading').style.display = 'flex';
             document.getElementById('main-content').style.display = 'none';
             document.getElementById('config-panel').style.display = 'none';
@@ -750,26 +747,47 @@
             document.getElementById('status').textContent = 'Carregando...';
             
             try {
-                // Carregar as duas abas
+                console.log('Buscando dados...');
+                
+                const frotaUrl = getSheetUrl('Frota');
+                const rastUrl = getSheetUrl('Rastreadores');
+                
+                console.log('URL Frota:', frotaUrl);
+                console.log('URL Rastreadores:', rastUrl);
+                
                 const [frotaRes, rastRes] = await Promise.all([
-                    fetch(getSheetUrl('Frota')),
-                    fetch(getSheetUrl('Rastreadores'))
+                    fetch(frotaUrl),
+                    fetch(rastUrl)
                 ]);
                 
-                if (!frotaRes.ok || !rastRes.ok) {
-                    throw new Error('Erro ao acessar planilha. Verifique se está publicada.');
+                console.log('Status Frota:', frotaRes.status);
+                console.log('Status Rastreadores:', rastRes.status);
+                
+                if (!frotaRes.ok) {
+                    throw new Error(`Erro ao acessar aba Frota: ${frotaRes.status}`);
+                }
+                if (!rastRes.ok) {
+                    throw new Error(`Erro ao acessar aba Rastreadores: ${rastRes.status}`);
                 }
                 
                 const frotaCSV = await frotaRes.text();
                 const rastCSV = await rastRes.text();
                 
+                console.log('Frota CSV (100 chars):', frotaCSV.substring(0, 100));
+                console.log('Rastreadores CSV (100 chars):', rastCSV.substring(0, 100));
+                
                 const frota = parseCSV(frotaCSV);
                 const rastreadores = parseCSV(rastCSV);
                 
-                // Processar dados
+                console.log('Total Frota:', frota.length);
+                console.log('Total Rastreadores:', rastreadores.length);
+                
+                if (frota.length === 0) {
+                    throw new Error('Nenhum dado encontrado na aba Frota');
+                }
+                
                 processData(frota, rastreadores);
                 
-                // Atualizar UI
                 document.getElementById('loading').style.display = 'none';
                 document.getElementById('main-content').style.display = 'block';
                 document.getElementById('status').className = 'status online';
@@ -784,8 +802,8 @@
                     <div class="error-msg">
                         <strong>Erro ao carregar dados:</strong><br>
                         ${error.message}<br><br>
-                        <button onclick="location.reload()">Tentar novamente</button>
-                        <button onclick="resetConfig()">Reconfigurar</button>
+                        <button onclick="loadData()">Tentar novamente</button>
+                        <button onclick="showConfig()">Configurar ID</button>
                     </div>
                 `;
                 document.getElementById('status').className = 'status offline';
@@ -793,17 +811,21 @@
             }
         }
         
+        function showConfig() {
+            document.getElementById('config-panel').style.display = 'block';
+            document.getElementById('loading').style.display = 'none';
+        }
+        
         function processData(frota, rastreadores) {
-            // Agrupar rastreadores por placa
             const rastPorPlaca = {};
             rastreadores.forEach(r => {
                 const placa = normalizePlaca(r.Placa);
                 if (!placa) return;
                 if (!rastPorPlaca[placa]) rastPorPlaca[placa] = [];
-                rastPorPlaca[placa].push((r.Rastreador || '').toLowerCase());
+                const rast = (r.Rastreador || '').toLowerCase().trim();
+                if (rast) rastPorPlaca[placa].push(rast);
             });
             
-            // Processar frota
             const veiculos = [];
             const placasFrota = new Set();
             const stats = {};
@@ -826,32 +848,31 @@
                     q: rasts.length
                 });
                 
-                // Stats por filial
                 const filial = f.Filial || 'N/A';
                 if (!stats[filial]) stats[filial] = { total: 0, sem: 0, mult: 0 };
                 stats[filial].total++;
                 if (rasts.length === 0) stats[filial].sem++;
                 if (rasts.length > 1) stats[filial].mult++;
                 
-                // Marcas
                 rasts.forEach(r => {
                     marcas[r] = (marcas[r] || 0) + 1;
                 });
             });
             
-            // Órfãos (placas só em rastreadores)
             const orfaosMap = {};
             rastreadores.forEach(r => {
                 const placa = normalizePlaca(r.Placa);
                 if (placa && !placasFrota.has(placa)) {
                     if (!orfaosMap[placa]) orfaosMap[placa] = [];
-                    orfaosMap[placa].push((r.Rastreador || '').toLowerCase());
+                    const rast = (r.Rastreador || '').toLowerCase().trim();
+                    if (rast && !orfaosMap[placa].includes(rast)) {
+                        orfaosMap[placa].push(rast);
+                    }
                 }
             });
             
             const orfaos = Object.entries(orfaosMap).map(([p, r]) => ({ p, r }));
             
-            // Resumo
             DATA = {
                 v: veiculos,
                 orfaos: orfaos,
@@ -865,10 +886,11 @@
                     orfaos: orfaos.length
                 }
             };
+            
+            console.log('Resumo:', DATA.resumo);
         }
         
         function renderAll() {
-            // Summary
             document.getElementById('total-veiculos').textContent = DATA.resumo.total.toLocaleString('pt-BR');
             document.getElementById('com-rastreador').textContent = DATA.resumo.com.toLocaleString('pt-BR');
             document.getElementById('sem-rastreador').textContent = DATA.resumo.sem.toLocaleString('pt-BR');
@@ -877,7 +899,6 @@
             document.getElementById('badge-mult').textContent = DATA.resumo.mult;
             document.getElementById('badge-orfaos').textContent = DATA.resumo.orfaos;
             
-            // Filtros
             const filiais = [...new Set(DATA.v.map(v => v.f))].sort();
             ['filter-filial-sem', 'filter-filial-mult'].forEach(id => {
                 const select = document.getElementById(id);
@@ -896,7 +917,6 @@
             const filialSem = document.getElementById('filter-filial-sem').value;
             const filialMult = document.getElementById('filter-filial-mult').value;
             
-            // Sem rastreador
             const semRast = DATA.v.filter(v => v.q === 0 && (!filialSem || v.f === filialSem));
             document.getElementById('table-sem-rast').innerHTML = semRast.map(v => `
                 <tr>
@@ -907,7 +927,6 @@
                 </tr>
             `).join('');
             
-            // Múltiplos
             const mult = DATA.v.filter(v => v.q > 1 && (!filialMult || v.f === filialMult));
             document.getElementById('table-multiplos').innerHTML = mult.map(v => `
                 <tr>
@@ -918,7 +937,6 @@
                 </tr>
             `).join('');
             
-            // Órfãos
             document.getElementById('table-orfaos').innerHTML = DATA.orfaos.map(o => `
                 <tr>
                     <td class="placa-cell">${formatPlaca(o.p)}</td>
@@ -928,7 +946,6 @@
         }
         
         function renderCharts() {
-            // Marcas
             const maxMarca = Math.max(...Object.values(DATA.marcas), 1);
             document.getElementById('chart-marcas').innerHTML = Object.entries(DATA.marcas)
                 .sort((a, b) => b[1] - a[1])
@@ -941,7 +958,6 @@
                     </div>
                 `).join('');
             
-            // Filiais sem rastreador
             const filiaisSem = Object.entries(DATA.stats)
                 .filter(([_, s]) => s.sem > 0)
                 .sort((a, b) => b[1].sem - a[1].sem)
@@ -949,7 +965,7 @@
             
             const maxFilial = filiaisSem.length > 0 ? filiaisSem[0][1].sem : 1;
             document.getElementById('chart-filiais').innerHTML = filiaisSem.map(([filial, stats]) => {
-                const label = filial.replace('REFERÊNCIA ', '').replace('GRITSCH - ', 'G-');
+                const label = filial.replace('REFERÊNCIA ', 'REF ').replace('GRITSCH - ', 'G-');
                 return `
                     <div class="bar-item">
                         <div class="bar-label" title="${filial}">${label.substring(0, 12)}</div>
@@ -1008,7 +1024,6 @@
             };
         }
         
-        // Tabs
         document.querySelectorAll('.tab-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -1018,27 +1033,14 @@
             });
         });
         
-        // Filtros
         document.getElementById('filter-filial-sem').addEventListener('change', renderTables);
         document.getElementById('filter-filial-mult').addEventListener('change', renderTables);
         
-        // Config
         function saveSheetId() {
-            const id = document.getElementById('sheet-id-input').value.trim();
-            if (id) {
-                SHEET_ID = id;
-                localStorage.setItem('gritsch_sheet_id', id);
-                loadData();
-            }
+            loadData();
         }
         
-        function resetConfig() {
-            localStorage.removeItem('gritsch_sheet_id');
-            SHEET_ID = '';
-            location.reload();
-        }
-        
-        // Iniciar
+        // Carregar ao iniciar
         loadData();
     </script>
 </body>
